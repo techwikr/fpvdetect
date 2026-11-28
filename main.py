@@ -11,14 +11,14 @@ import torch
 from PIL import Image
 from transformers import pipeline
 
-# ---------- USTAWIENIA (zmieniaj tutaj) ----------
-FILM_WEJSCIOWY = "PICT0001.AVI"        # film do przetworzenia
-FILM_WYJSCIOWY = "wynik.AVI"      # tu zapisze się wynik
-MODEL = "PekingU/rtdetr_r50vd"    # inne: "hustvl/yolos-small", "hustvl/yolos-tiny"
-PROG_PEWNOSCI = 0.5               # pokazuj tylko obiekty z pewnością >= 50%
-CO_ILE_KLATEK = 1                 # 1 = każda klatka, 2 = co druga (szybciej)
-POKAZ_PODGLAD = True              # okno z podglądem na żywo (wyjście: klawisz q)
-# --------------------------------------------------
+
+FILM_WEJSCIOWY = "PICT0001.AVI"        
+FILM_WYJSCIOWY = "wynik.AVI"      
+MODEL = "PekingU/rtdetr_r50vd"    
+PROG_PEWNOSCI = 0.5              
+CO_ILE_KLATEK = 1               
+POKAZ_PODGLAD = True              
+
 
 
 def zaladuj_model():
@@ -34,7 +34,6 @@ def zaladuj_model():
 
 def wykryj(detektor, klatka):
     """Zwraca listę wykrytych obiektów dla jednej klatki (obraz z OpenCV)."""
-    # OpenCV trzyma kolory jako BGR, a model oczekuje RGB
     obraz = Image.fromarray(cv2.cvtColor(klatka, cv2.COLOR_BGR2RGB))
     wyniki = detektor(obraz)
     return [w for w in wyniki if w["score"] >= PROG_PEWNOSCI]
@@ -91,7 +90,7 @@ def main():
         if not ok:
             break  # koniec filmu
 
-        # Detekcja tylko co N-tą klatkę, w pozostałych używamy poprzednich wyników
+        # Detekcja tylko daje n klatke
         if numer % CO_ILE_KLATEK == 0:
             ostatnie_wyniki = wykryj(detektor, klatka)
 
