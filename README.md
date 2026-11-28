@@ -29,6 +29,11 @@ Wynik zapisze się w pliku `wynik.mp4`.
 Na górze `main.py` możesz zmienić model, próg pewności i to, co ile klatek
 wykonywana jest detekcja (szybsze działanie).
 
+## blurred image
+
+![Przykład działania](images/wynik_zblurowany.png)
+
+
 ## Ograniczenia
 
 Model uczył się na zbiorze COCO, więc rozpoznaje m.in. ludzi, samochody, rowery i ptaki,
