@@ -1,0 +1,5 @@
+transformers
+opencv-python
+pillow
+timm
+# torch instaluj osobno komendą z pytorch.org (wersja z CUDA dla GPU)
