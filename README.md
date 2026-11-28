@@ -31,7 +31,7 @@ wykonywana jest detekcja (szybsze działanie).
 
 ## blurred image
 
-![Przykład działania](images/wynik_zblurowany.png)
+![Przykład działania](wynik_zblurowany.png)
 
 
 ## Ograniczenia
