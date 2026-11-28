@@ -8,7 +8,7 @@ The detection itself is done by a pretrained model (RT-DETR from Hugging Face).
 The script just reads the video frame by frame with OpenCV, runs the model on
 each frame, draws the boxes and writes the result to a file.
 
-![Example output](wynik_zblurowany.png)
+![Example output](wynik_zablurowany.png)
 
 I blurred the background of this frame for privacy. The boxes and labels are
 exactly what the model drew.
